@@ -263,6 +263,25 @@ footer p{margin-top:8px}
 .q[open] summary::after{transform:rotate(45deg)}
 .q .a{padding:0 24px 22px 76px;color:var(--body);font-size:19px;line-height:1.6}
 @media (max-width:700px){.staff-card{flex-direction:column;align-items:flex-start}.q .a{padding-left:24px}}
+
+/* Presentaciones del curso */
+.intro-decks{margin-top:44px}
+.intro-decks h3.idh{font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px}
+.intro-decks h3.idh i{width:12px;height:12px;border-radius:3px;background:var(--f)}
+.intro-decks .idp{color:var(--body);font-size:18px;margin:4px 0 18px}
+.decks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.deck{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.deck:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(15,17,21,.12);border-color:var(--f)}
+.deck-cover{position:relative;aspect-ratio:16/9;background:#f3f4f6;overflow:hidden;border-bottom:3px solid var(--f)}
+.deck-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.deck:hover .deck-cover img{transform:scale(1.04)}
+.deck-badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--f);font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(15,17,21,.12)}
+.deck-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.deck-body h4{font-size:22px;font-weight:700;line-height:1.25}
+.deck-body p{color:var(--body);font-size:17.5px;line-height:1.5}
+.deck-go{margin-top:auto;padding-top:8px;font-weight:700;font-size:16.5px;color:var(--f);display:inline-flex;align-items:center;gap:8px}
+.deck-go b{transition:transform .15s}.deck:hover .deck-go b{transform:translateX(4px)}
+@media (max-width:900px){.decks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -316,6 +335,24 @@ footer p{margin-top:8px}
         <div class="type c"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg></span><div><h3>Cuadernos completos</h3><p>Desarrollo teórico, código e interpretación de resultados.</p></div></div>
         <div class="type p"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><div><h3>Cuadernos prácticos</h3><p>Solo código de ejecución, listo para lanzar en Colab.</p></div></div>
         <div class="type f"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8h10M7 12h6"/></svg></span><div><h3>Material teórico</h3><p>Presentaciones en PDF e infografías de apoyo.</p></div></div>
+      </div>
+    </div>
+    <div class="intro-decks">
+      <h3 class="idh"><i></i>Presentación del curso</h3>
+      <p class="idp">Dos presentaciones en PDF para hacerte una idea de los contenidos antes de empezar.</p>
+      <div class="decks">
+        <a class="deck" href="material/000_presentacion-del-curso.pdf" target="_blank" rel="noopener">
+          <span class="deck-cover"><img src="material/portadas/000_presentacion-del-curso.jpg" alt="Portada: Modelización Estadística en Biotecnología" loading="lazy"><span class="deck-badge">PDF · 12 págs.</span></span>
+          <span class="deck-body"><h4>Modelización Estadística en Biotecnología</h4>
+            <p>Mapa del curso: de los modelos experimentales clásicos al aprendizaje profundo.</p>
+            <span class="deck-go">Ver presentación <b>→</b></span></span>
+        </a>
+        <a class="deck" href="material/030-pres_modulos-en-python.pdf" target="_blank" rel="noopener">
+          <span class="deck-cover"><img src="material/portadas/030-pres_modulos-en-python.jpg" alt="Portada: Módulos en Python" loading="lazy"><span class="deck-badge">PDF · 60 págs.</span></span>
+          <span class="deck-body"><h4>Módulos en Python</h4>
+            <p>Qué es un módulo y cómo se usan math, random, time, Matplotlib, NumPy, Pandas y Seaborn.</p>
+            <span class="deck-go">Ver presentación <b>→</b></span></span>
+        </a>
       </div>
     </div>
   </div>
