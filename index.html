@@ -282,6 +282,28 @@ footer p{margin-top:8px}
 .deck-go{margin-top:auto;padding-top:8px;font-weight:700;font-size:16.5px;color:var(--f);display:inline-flex;align-items:center;gap:8px}
 .deck-go b{transition:transform .15s}.deck:hover .deck-go b{transform:translateX(4px)}
 @media (max-width:900px){.decks{grid-template-columns:1fr}}
+
+/* Trabajos de evaluación */
+.tb-grid{display:grid;gap:22px}
+.tb{--k:#2448ff;--kw:#e8ecff;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#fff;display:grid;grid-template-columns:280px 1fr}
+.tb.glm{--k:#12a150;--kw:#e3f6ec}.tb.ml{--k:#7b3cff;--kw:#f0e9ff}
+.tb-side{position:relative;padding:26px 24px;background:linear-gradient(160deg,var(--kw),color-mix(in srgb,var(--k) 14%,#fff));border-right:3px solid var(--k);overflow:hidden}
+.tb-side::after{content:"";position:absolute;inset:0;opacity:.3;pointer-events:none;background-image:radial-gradient(var(--k) 1.3px,transparent 1.5px);background-size:20px 20px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 55%);mask-image:linear-gradient(200deg,#000,transparent 55%)}
+.tb-ico{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--k);box-shadow:0 6px 16px rgba(15,17,21,.10);position:relative;z-index:1}
+.tb-ico svg{width:54px;height:54px}
+.tb-kick{margin-top:16px;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--k)}
+.tb-side h3{font-size:24px;font-weight:700;line-height:1.2;margin-top:4px;position:relative;z-index:1}
+.tb-side p{font-size:16.5px;color:var(--body);margin-top:8px;line-height:1.45;position:relative;z-index:1}
+.tb-list{padding:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-content:start;background:#fcfcfd}
+.case{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:14px;background:#fff;padding:16px 18px;text-decoration:none;color:inherit;position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}
+.case::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--k)}
+.case:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,17,21,.10);border-color:var(--k)}
+.case .cc{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--k)}
+.case .cn{font-size:14.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.case .ct{font-size:18px;font-weight:600;line-height:1.35}
+.case .cg{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px;color:var(--k)}
+.tb-note{margin-top:18px;color:var(--body);font-size:17.5px}
+@media (max-width:900px){.tb{grid-template-columns:1fr}.tb-side{border-right:0;border-bottom:3px solid var(--k)}}
 </style>
 </head>
 <body>
@@ -295,8 +317,9 @@ footer p{margin-top:8px}
     <li><a href="#materiales" data-sec="materiales"><span class="sn-n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg>Materiales del curso</a>
       <ol class="sn-sub" id="sn-mods"></ol>
     </li>
-    <li><a href="#profesorado" data-sec="profesorado"><span class="sn-n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Profesorado del curso</a></li>
-    <li><a href="#faq" data-sec="faq"><span class="sn-n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.01"/></svg>Preguntas frecuentes</a></li>
+    <li><a href="#evaluacion" data-sec="evaluacion"><span class="sn-n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/></svg>Trabajos de evaluación</a></li>
+    <li><a href="#profesorado" data-sec="profesorado"><span class="sn-n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Profesorado del curso</a></li>
+    <li><a href="#faq" data-sec="faq"><span class="sn-n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.01"/></svg>Preguntas frecuentes</a></li>
   </ol>
   <p class="sn-foot">Universidad Miguel Hernández</p>
 </nav>
@@ -388,6 +411,37 @@ footer p{margin-top:8px}
     </div>
   </div>
   <div class="shell"><div id="lista"></div></div>
+</section>
+
+<section class="sec" id="evaluacion">
+  <div class="shell">
+    <header class="sec-head"><h2>Trabajos de evaluación</h2><p>Estudios de caso organizados por bloques. Cada trabajo se abre en Google Colab.</p></header>
+    <div class="tb-grid">
+    <div class="tb lm">
+      <div class="tb-side"><span class="tb-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50 L56 14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><g fill="currentColor" opacity=".55"><circle cx="14" cy="44" r="3.4"/><circle cx="22" cy="40" r="3.4"/><circle cx="28" cy="31" r="3.4"/><circle cx="36" cy="30" r="3.4"/><circle cx="42" cy="22" r="3.4"/><circle cx="50" cy="20" r="3.4"/></g><path d="M6 8v50h52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="tb-kick">Bloque 1 · 2 trabajos</div><h3>Modelos lineales</h3><p>Regresión, ANOVA y ANCOVA aplicados a problemas de bioprocesos.</p></div>
+      <div class="tb-list">
+        <a class="case" href="https://colab.research.google.com/github/jmsocuellamos/1420_Mod_Estadisticos/blob/main/trabajos/01MC_modelo_lineal.ipynb" target="_blank" rel="noopener"><span class="cc">EXC01</span><span class="cn">BioFarma Sur</span><span class="ct">Predicción del título final de proceso en la producción de anticuerpos monoclonales</span><span class="cg">Abrir en Colab →</span></a>
+        <a class="case" href="https://colab.research.google.com/github/jmsocuellamos/1420_Mod_Estadisticos/blob/main/trabajos/02MC_modelo_lineal.ipynb" target="_blank" rel="noopener"><span class="cc">EXC02</span><span class="cn">ToxiCel Labs</span><span class="ct">Predicción de viabilidad celular en cribado de citotoxicidad in vitro</span><span class="cg">Abrir en Colab →</span></a>
+      </div>
+    </div>
+    <div class="tb glm">
+      <div class="tb-side"><span class="tb-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54 C 26 54, 26 54, 32 32 S 38 10, 58 10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><g fill="currentColor" opacity=".55"><circle cx="10" cy="54" r="3.2"/><circle cx="18" cy="54" r="3.2"/><circle cx="26" cy="54" r="3.2"/><circle cx="38" cy="10" r="3.2"/><circle cx="46" cy="10" r="3.2"/><circle cx="54" cy="10" r="3.2"/></g><path d="M6 32h52" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" opacity=".5"/></svg></span><div class="tb-kick">Bloque 2 · 2 trabajos</div><h3>Modelos lineales generalizados</h3><p>Regresión logística para decisiones de calidad y clasificación de lotes.</p></div>
+      <div class="tb-list">
+        <a class="case" href="https://colab.research.google.com/github/jmsocuellamos/1420_Mod_Estadisticos/blob/main/trabajos/03MC_modelo_logistico.ipynb" target="_blank" rel="noopener"><span class="cc">EXC03</span><span class="cn">BioFarma Sur</span><span class="ct">Liberación de lotes (control de calidad) en fabricación biofarmacéutica</span><span class="cg">Abrir en Colab →</span></a>
+        <a class="case" href="https://colab.research.google.com/github/jmsocuellamos/1420_Mod_Estadisticos/blob/main/trabajos/04MC_modelo_logistico.ipynb" target="_blank" rel="noopener"><span class="cc">EXC04</span><span class="cn">NutriBio Ingredientes</span><span class="ct">Clasificación funcional y sensorial de lotes de una bebida fermentada probiótica</span><span class="cg">Abrir en Colab →</span></a>
+      </div>
+    </div>
+    <div class="tb ml">
+      <div class="tb-side"><span class="tb-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56 L56 8" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/><g fill="currentColor"><circle cx="16" cy="18" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="12" cy="30" r="4"/><circle cx="26" cy="24" r="4"/></g><g fill="none" stroke="currentColor" stroke-width="2.6"><rect x="36" y="36" width="8" height="8" rx="1.5"/><rect x="48" y="42" width="8" height="8" rx="1.5"/><rect x="38" y="50" width="8" height="8" rx="1.5"/><rect x="50" y="28" width="8" height="8" rx="1.5"/></g></svg></span><div class="tb-kick">Bloque 3 · 3 trabajos</div><h3>Machine learning: clasificación</h3><p>Modelos de clasificación con scikit-learn sobre datos agronómicos.</p></div>
+      <div class="tb-list">
+        <a class="case" href="https://colab.research.google.com/github/jmsocuellamos/1420_Mod_Estadisticos/blob/main/trabajos/05ML_clasificacion.ipynb" target="_blank" rel="noopener"><span class="cc">EXML03</span><span class="cn">Cooperativa Agraria</span><span class="ct">Predicción de pérdida de cosecha por plaga</span><span class="cg">Abrir en Colab →</span></a>
+        <a class="case" href="https://colab.research.google.com/github/jmsocuellamos/1420_Mod_Estadisticos/blob/main/trabajos/06ML_clasificacion.ipynb" target="_blank" rel="noopener"><span class="cc">EXML04</span><span class="cn">Estrés de cultivos</span><span class="ct">Clasificación del tipo de estrés dominante</span><span class="cg">Abrir en Colab →</span></a>
+        <a class="case" href="https://colab.research.google.com/github/jmsocuellamos/1420_Mod_Estadisticos/blob/main/trabajos/07ML_clasificacion.ipynb" target="_blank" rel="noopener"><span class="cc">EXML05</span><span class="cn">Productividad</span><span class="ct">Zonificación de una finca por nivel de productividad</span><span class="cg">Abrir en Colab →</span></a>
+      </div>
+    </div>
+    </div>
+    <p class="tb-note">Recuerda usar <b>Archivo → Guardar una copia en Drive</b> antes de empezar a trabajar en el cuaderno.</p>
+  </div>
 </section>
 
 <section class="sec" id="profesorado">
