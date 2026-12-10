@@ -241,6 +241,28 @@ footer p{margin-top:8px}
   .tiles{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Profesorado y preguntas frecuentes */
+.staff-card{display:flex;gap:26px;align-items:center;border:1px solid var(--rule);border-radius:20px;padding:28px 30px;background:linear-gradient(120deg,#f6f8ff,#fbfcfd 60%);position:relative;overflow:hidden}
+.staff-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--c),var(--p))}
+.avatar{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),var(--p));color:#fff;font-family:var(--mono);font-weight:600;font-size:34px;box-shadow:0 8px 22px rgba(36,72,255,.25)}
+.who-name{font-size:28px;font-weight:700;letter-spacing:-.015em}
+.who-aff{color:var(--body);font-size:18.5px;margin-top:4px}
+.who-area{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c);background:var(--c-w);border-radius:999px;padding:4px 12px}
+.who-links{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:16px}
+.who-links a{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--rule-mid);border-radius:999px;padding:8px 16px;text-decoration:none;transition:border-color .15s,color .15s}
+.who-links a:hover{border-color:var(--c);color:var(--c)}
+.who-links svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.faq{display:grid;gap:12px;max-width:980px}
+.q{border:1px solid var(--rule);border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.q[open]{border-color:var(--c);box-shadow:0 10px 26px rgba(15,17,21,.07)}
+.q summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 24px;font-size:20px;font-weight:700}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:"?";flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c-w);color:var(--c);font-family:var(--mono);font-weight:700}
+.q summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400;color:var(--dim);display:inline-block;transition:transform .2s}
+.q[open] summary::after{transform:rotate(45deg)}
+.q .a{padding:0 24px 22px 76px;color:var(--body);font-size:19px;line-height:1.6}
+@media (max-width:700px){.staff-card{flex-direction:column;align-items:flex-start}.q .a{padding-left:24px}}
 </style>
 </head>
 <body>
@@ -254,6 +276,8 @@ footer p{margin-top:8px}
     <li><a href="#materiales" data-sec="materiales"><span class="sn-n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg>Materiales del curso</a>
       <ol class="sn-sub" id="sn-mods"></ol>
     </li>
+    <li><a href="#profesorado" data-sec="profesorado"><span class="sn-n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Profesorado del curso</a></li>
+    <li><a href="#faq" data-sec="faq"><span class="sn-n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.01"/></svg>Preguntas frecuentes</a></li>
   </ol>
   <p class="sn-foot">Universidad Miguel Hernández</p>
 </nav>
@@ -328,6 +352,38 @@ footer p{margin-top:8px}
   </div>
   <div class="shell"><div id="lista"></div></div>
 </section>
+
+<section class="sec" id="profesorado">
+  <div class="shell">
+    <header class="sec-head"><h2>Profesorado del curso</h2><p>Quién imparte la materia y cómo contactar.</p></header>
+    <div class="staff-card">
+      <div class="avatar" aria-hidden="true">JM</div>
+      <div>
+        <p class="who-name">Javier Morales</p>
+        <p class="who-aff">Departamento de Estadística, Matemáticas e Informática · Universidad Miguel Hernández de Elche</p>
+        <span class="who-area">Estadística e Investigación Operativa</span>
+        <p class="who-links">
+          <a href="mailto:j.morales@umh.es"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>j.morales@umh.es</a>
+          <a href="https://orcid.org/0000-0002-7814-5176" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9 9v7M9 6.6v.01M13 16V9h1.8a3.5 3.5 0 0 1 0 7z"/></svg>ORCID 0000-0002-7814-5176</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="shell">
+    <header class="sec-head"><h2>Preguntas frecuentes</h2><p>Lo que más se pregunta al empezar.</p></header>
+    <div class="faq">
+      <details class="q"><summary>¿Qué conocimientos previos necesito?</summary><p class="a">Ninguno de programación. El primer módulo empieza desde cero con Python en Colab y la estadística descriptiva; a partir de ahí cada módulo se apoya en el anterior.</p></details>
+      <details class="q"><summary>¿Necesito instalar algo?</summary><p class="a">No. Todos los cuadernos se abren y se ejecutan en Google Colab desde el navegador. Solo necesitas una cuenta de Google.</p></details>
+      <details class="q"><summary>¿Cómo guardo mis cambios en un cuaderno?</summary><p class="a">El cuaderno se abre directamente desde GitHub, así que tus cambios no se guardan solos. Usa <b>Archivo → Guardar una copia en Drive</b> y trabaja siempre sobre esa copia.</p></details>
+      <details class="q"><summary>¿Qué diferencia hay entre un cuaderno completo y uno práctico?</summary><p class="a">El cuaderno completo desarrolla la teoría, el código y la interpretación de resultados. El práctico reúne solo el código de ejecución, listo para aplicarlo a tus propios datos.</p></details>
+      <details class="q"><summary>¿Dónde están los bancos de datos?</summary><p class="a">Los cuadernos los cargan automáticamente. El cuaderno <b>150 · Bancos de datos</b> del módulo 03 describe los que se usan en la parte de machine learning.</p></details>
+    </div>
+  </div>
+</section>
+<div style="height:90px"></div>
 
 <footer>
   <div class="shell">
