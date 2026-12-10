@@ -281,7 +281,12 @@ footer p{margin-top:8px}
 .deck-body p{color:var(--body);font-size:17.5px;line-height:1.5}
 .deck-go{margin-top:auto;padding-top:8px;font-weight:700;font-size:16.5px;color:var(--f);display:inline-flex;align-items:center;gap:8px}
 .deck-go b{transition:transform .15s}.deck:hover .deck-go b{transform:translateX(4px)}
-@media (max-width:900px){.decks{grid-template-columns:1fr}}
+.decks.one{grid-template-columns:1fr}
+.decks.one .deck{flex-direction:row}
+.decks.one .deck-cover{flex:0 0 55%;border-bottom:0;border-right:3px solid var(--f)}
+.decks.one .deck-body{justify-content:center;padding:28px 30px;gap:12px}
+.decks.one .deck-body h4{font-size:26px}
+@media (max-width:900px){.decks{grid-template-columns:1fr}.decks.one .deck{flex-direction:column}.decks.one .deck-cover{border-right:0;border-bottom:3px solid var(--f)}}
 
 /* Trabajos de evaluación */
 .tb-grid{display:grid;gap:22px}
@@ -315,7 +320,6 @@ footer p{margin-top:8px}
     <li><a href="#sobre" data-sec="sobre"><span class="sn-n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Sobre el curso</a></li>
     <li><a href="#competencias" data-sec="competencias"><span class="sn-n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Competencias adquiridas</a></li>
     <li><a href="#materiales" data-sec="materiales"><span class="sn-n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg>Materiales del curso</a>
-      <ol class="sn-sub" id="sn-mods"></ol>
     </li>
     <li><a href="#evaluacion" data-sec="evaluacion"><span class="sn-n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/></svg>Trabajos de evaluación</a></li>
     <li><a href="#profesorado" data-sec="profesorado"><span class="sn-n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Profesorado del curso</a></li>
@@ -362,18 +366,12 @@ footer p{margin-top:8px}
     </div>
     <div class="intro-decks">
       <h3 class="idh"><i></i>Presentación del curso</h3>
-      <p class="idp">Dos presentaciones en PDF para hacerte una idea de los contenidos antes de empezar.</p>
-      <div class="decks">
+      <p class="idp">Una presentación en PDF para hacerte una idea de los contenidos antes de empezar.</p>
+      <div class="decks one">
         <a class="deck" href="material/000_presentacion-del-curso.pdf" target="_blank" rel="noopener">
           <span class="deck-cover"><img src="material/portadas/000_presentacion-del-curso.jpg" alt="Portada: Modelización Estadística en Biotecnología" loading="lazy"><span class="deck-badge">PDF · 12 págs.</span></span>
           <span class="deck-body"><h4>Modelización Estadística en Biotecnología</h4>
             <p>Mapa del curso: de los modelos experimentales clásicos al aprendizaje profundo.</p>
-            <span class="deck-go">Ver presentación <b>→</b></span></span>
-        </a>
-        <a class="deck" href="material/030-pres_modulos-en-python.pdf" target="_blank" rel="noopener">
-          <span class="deck-cover"><img src="material/portadas/030-pres_modulos-en-python.jpg" alt="Portada: Módulos en Python" loading="lazy"><span class="deck-badge">PDF · 60 págs.</span></span>
-          <span class="deck-body"><h4>Módulos en Python</h4>
-            <p>Qué es un módulo y cómo se usan math, random, time, Matplotlib, NumPy, Pandas y Seaborn.</p>
             <span class="deck-go">Ver presentación <b>→</b></span></span>
         </a>
       </div>
@@ -848,10 +846,6 @@ const pl = (n, s, p) => `${n} ${n === 1 ? s : p}`;
   document.getElementById('stat-colab').textContent = todos.filter(c => clase(c) === 'colab').length;
   document.getElementById('stat-prac').textContent = todos.filter(c => clase(c) === 'practico').length;
   document.getElementById('stat-pdf').textContent = todos.filter(c => clase(c) === 'pdf').length;
-  // Submenú de módulos
-  const lv = {Básico:'var(--basico)',Intermedio:'var(--intermedio)',Avanzado:'var(--avanzado)'};
-  document.getElementById('sn-mods').innerHTML = MODULOS.map(m =>
-    `<li><a href="#mod-${m.num}" data-mod="${m.num}"><i style="background:${lv[m.nivel]}"></i>Módulo ${m.num}</a></li>`).join('');
   // Fondo de la portada: nube de puntos
   let s = 7, pts = '';
   const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
@@ -955,15 +949,6 @@ render();
     document.querySelector('.to-top').classList.toggle('show', scrollY > 700);
   }
   addEventListener('scroll', spy, {passive: true}); addEventListener('resize', spy); spy();
-  document.getElementById('sn-mods').addEventListener('click', e => {
-    const a = e.target.closest('a'); if (!a) return;
-    e.preventDefault();
-    if (nivel !== 'todos' || tipo !== 'todos' || q.value) { q.value = ''; nivel = tipo = 'todos';
-      document.querySelectorAll('.chip[data-t],.chip[data-n]').forEach(c => c.classList.toggle('on', c.dataset.t === 'todos' || c.dataset.n === 'todos')); render(); }
-    const d = document.getElementById('mod-' + a.dataset.mod);
-    if (d) { d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
-    set(false);
-  });
   const b = document.querySelector('.sn-toggle'), v = document.querySelector('.sn-veil');
   function set(o) { document.body.classList.toggle('sn-open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); v.hidden = !o; }
   b.addEventListener('click', () => set(!document.body.classList.contains('sn-open')));
